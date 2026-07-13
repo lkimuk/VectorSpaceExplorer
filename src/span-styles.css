@@ -1,0 +1,99 @@
+.span-page { --field-paper: #f1eddf; }
+
+.span-intro {
+  display: grid;
+  grid-template-columns: 100px minmax(480px, 1.2fr) minmax(300px, .7fr);
+  gap: clamp(24px, 5vw, 82px);
+  align-items: end;
+  padding: clamp(40px, 6vw, 88px) 0 clamp(30px, 4vw, 58px);
+}
+
+.span-index {
+  align-self: stretch;
+  border-left: 1px solid var(--ink);
+  padding-left: 12px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 600 9px "IBM Plex Mono", monospace;
+  letter-spacing: .18em;
+}
+.span-index span { color: var(--v); margin-top: 12px; }
+.span-lede { margin: 0 0 8px; color: #53605a; font-size: 14px; line-height: 1.9; }
+.span-lede strong { color: var(--ink); font: 500 13px "IBM Plex Mono", monospace; }
+
+.span-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(350px, .72fr);
+  border: 1px solid rgba(28, 41, 37, .4);
+  background: var(--field-paper);
+  box-shadow: 9px 9px 0 rgba(28, 41, 37, .12);
+}
+
+.field-panel { min-width: 0; padding: clamp(16px, 2.2vw, 32px); }
+.field-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font: 500 10px "IBM Plex Mono", monospace; }
+.field-toolbar > span { display: flex; align-items: center; gap: 7px; }
+.field-toolbar > span i { width: 7px; height: 7px; border-radius: 50%; background: var(--result); box-shadow: 0 0 0 4px rgba(24, 60, 51, .1); }
+.field-toolbar label { display: flex; align-items: center; gap: 7px; cursor: pointer; color: var(--muted); }
+.field-toolbar input { accent-color: var(--result); }
+
+.span-canvas-frame { position: relative; height: min(65vw, 740px); min-height: 570px; overflow: hidden; border: 1px solid #afb3a8; }
+.field-stamp { position: absolute; right: 18px; bottom: 16px; color: rgba(28, 41, 37, .25); font: 600 10px/1.25 "IBM Plex Mono", monospace; letter-spacing: .2em; text-align: right; pointer-events: none; }
+.field-note { margin: 13px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+
+.span-controls { min-width: 0; border-left: 1px solid rgba(28, 41, 37, .4); }
+.span-verdict { padding: 29px 30px 30px; background: var(--ink); color: #ecede5; }
+.span-verdict p { margin: 0 0 14px; color: #99a8a1; font: 500 9px "IBM Plex Mono", monospace; letter-spacing: .14em; }
+.span-verdict strong { display: block; margin-bottom: 8px; color: #c7e4d5; font: 400 clamp(26px, 2.3vw, 35px) "DM Serif Display", "Noto Sans SC", serif; }
+.span-verdict[data-kind="line"] strong { color: #ffb383; }
+.span-verdict[data-kind="near"] strong { color: #e9d694; }
+.span-verdict span { display: block; color: #b4bdb7; font-size: 11px; line-height: 1.7; }
+
+.span-control-section { padding: 27px 30px 30px; border-bottom: 1px solid var(--line); }
+.span-control-section .section-heading { margin-bottom: 22px; }
+.span-range { display: grid; gap: 10px; margin: 19px 0; color: #4f5a55; font-size: 11px; }
+.span-range > span { display: flex; justify-content: space-between; align-items: center; }
+.span-range code { color: var(--ink); background: transparent; font: 600 11px "IBM Plex Mono", monospace; }
+.span-range input { width: 100%; height: 16px; margin: 0; appearance: none; background: transparent; cursor: ew-resize; color: var(--result); }
+.span-range input::-webkit-slider-runnable-track { height: 2px; background: var(--line); }
+.span-range input::-webkit-slider-thumb { width: 15px; height: 15px; margin-top: -6.5px; appearance: none; border: 3px solid var(--field-paper); border-radius: 50%; background: currentColor; box-shadow: 0 0 0 1px currentColor; }
+.span-range input::-moz-range-track { height: 2px; background: var(--line); }
+.span-range input::-moz-range-thumb { width: 10px; height: 10px; border: 3px solid var(--field-paper); border-radius: 50%; background: currentColor; }
+
+.sample-total { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-top: 25px; padding-top: 17px; border-top: 1px dashed #b6baaf; }
+.sample-total span { color: var(--muted); font-size: 10px; }
+.sample-total strong { grid-row: 1 / 3; grid-column: 2; font: 400 32px "DM Serif Display", serif; }
+.sample-total small { color: #92998f; font: 9px "IBM Plex Mono", monospace; }
+
+.span-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 21px; }
+.span-presets button { min-height: 42px; border: 1px solid #aab0a8; padding: 6px; background: transparent; cursor: pointer; font-size: 10px; }
+.span-presets button:hover, .span-presets button:focus-visible { border-color: var(--ink); background: var(--ink); color: var(--field-paper); }
+
+.reading-guide { margin: 27px 30px 32px; }
+.reading-guide > p { margin: 0 0 14px; color: var(--v); font: 600 9px "IBM Plex Mono", monospace; letter-spacing: .13em; text-transform: uppercase; }
+.reading-guide ol { margin: 0; padding: 0; list-style: none; counter-reset: reading; }
+.reading-guide li { position: relative; padding: 9px 0 9px 27px; color: var(--muted); font-size: 10px; line-height: 1.6; counter-increment: reading; }
+.reading-guide li::before { content: counter(reading); position: absolute; left: 0; top: 9px; color: var(--ink); font: 600 9px "IBM Plex Mono", monospace; }
+.reading-guide li span { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1060px) {
+  .span-intro { grid-template-columns: 60px 1fr; }
+  .span-lede { grid-column: 2; max-width: 650px; }
+  .span-workspace { grid-template-columns: 1fr; }
+  .span-controls { border-left: 0; border-top: 1px solid rgba(28, 41, 37, .4); display: grid; grid-template-columns: 1fr 1fr; }
+  .span-verdict, .reading-guide { grid-column: 1 / -1; }
+  .span-control-section:nth-of-type(2) { border-right: 1px solid var(--line); }
+  .span-canvas-frame { height: min(84vw, 700px); }
+}
+
+@media (max-width: 640px) {
+  .span-intro { grid-template-columns: 1fr; gap: 17px; }
+  .span-index { display: none; }
+  .span-lede { grid-column: 1; }
+  .span-canvas-frame { min-height: 400px; height: 112vw; max-height: 530px; }
+  .field-toolbar { align-items: flex-start; gap: 12px; }
+  .field-toolbar label { text-align: right; }
+  .span-controls { display: block; }
+  .span-control-section:nth-of-type(2) { border-right: 0; }
+  .span-control-section, .span-verdict { padding-left: 20px; padding-right: 20px; }
+  .reading-guide { margin-left: 20px; margin-right: 20px; }
+}
